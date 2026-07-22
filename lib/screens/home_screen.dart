@@ -68,7 +68,11 @@ class _HomeScreenState extends State<HomeScreen> {
       octave: _selectedOctave,
     );
     
-    _looper.recordPlayEvent(chord);
+    _looper.recordPlayEvent(
+      chord,
+      preset: _audio.currentPreset,
+      playMode: _audio.currentPlayMode,
+    );
     _audio.playChord(chord);
   }
 

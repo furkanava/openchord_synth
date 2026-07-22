@@ -24,9 +24,6 @@ void main() async {
     systemNavigationBarIconBrightness: Brightness.light,
   ));
 
-  // Initialize audio engine
-  await AudioService.instance.initialize();
-
   runApp(const OpenChordApp());
 }
 
@@ -38,6 +35,13 @@ class OpenChordApp extends StatefulWidget {
 }
 
 class _OpenChordAppState extends State<OpenChordApp> {
+  @override
+  void initState() {
+    super.initState();
+    // Non-blocking asynchronous audio engine initialization
+    AudioService.instance.initialize();
+  }
+
   @override
   void dispose() {
     AudioService.instance.dispose();

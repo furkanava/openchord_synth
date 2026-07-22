@@ -1,5 +1,6 @@
 import 'dart:async';
 import '../models/music_theory.dart';
+import '../models/preset.dart';
 import 'audio_service.dart';
 
 enum LoopEventType { play, stop }
@@ -8,11 +9,15 @@ class LoopEvent {
   final Duration timestamp;
   final LoopEventType type;
   final Chord? chord;
+  final SynthPreset? preset;
+  final PlayMode? playMode;
 
   LoopEvent({
     required this.timestamp,
     required this.type,
     this.chord,
+    this.preset,
+    this.playMode,
   });
 }
 
@@ -29,13 +34,13 @@ class LooperService {
   final List<List<LoopEvent>> _tracks = List.generate(maxTracks, (_) => []);
   int _activeTrack = 0; // The track currently being recorded to
 
-  Stopwatch _stopwatch = Stopwatch();
+  final Stopwatch _stopwatch = Stopwatch();
   Duration _loopDuration = Duration.zero;
   
   // Playback state per track
   final List<Timer?> _playbackTimers = List.filled(maxTracks, null);
   final List<int> _playbackIndices = List.filled(maxTracks, 0);
-  Stopwatch _playbackStopwatch = Stopwatch();
+  final Stopwatch _playbackStopwatch = Stopwatch();
 
   bool get isRecording => _isRecording;
   bool get isPlaying => _isPlaying;
@@ -85,7 +90,9 @@ class LooperService {
       if (_activeTrack == 0) {
         _stopwatch.reset();
         _loopDuration = Duration.zero;
-        _tracks.forEach((t) => t.clear()); // Clear all if master is overwritten
+        for (var t in _tracks) {
+          t.clear();
+        }
       } else {
         // We are overdubbing. Use the master loop duration
         _stopwatch.reset();
@@ -135,7 +142,7 @@ class LooperService {
   }
 
   void _scheduleNextEvent(int trackIndex) {
-    if (!_isPlaying && !_isRecording) return; // if overdubbing, we still schedule
+    if (!_isPlaying && !_isRecording) return; 
 
     final track = _tracks[trackIndex];
     if (track.isEmpty) return;
@@ -148,7 +155,7 @@ class LooperService {
           if (_isPlaying || _isRecording) {
              _playbackIndices[trackIndex] = 0;
              _playbackStopwatch.reset();
-             _playbackStopwatch.start(); // This reset affects all tracks but they should all hit this roughly together
+             _playbackStopwatch.start(); 
              _scheduleNextEvent(trackIndex);
           }
         });
@@ -182,23 +189,26 @@ class LooperService {
 
   void _executeEvent(LoopEvent event) {
     if (event.type == LoopEventType.play && event.chord != null) {
-      // Note: In a real multi-track synth, we'd need multiple AudioService instances 
-      // or a way to ensure polyphony across tracks. Our AudioService handles polyphony.
-      AudioService.instance.playChord(event.chord!);
+      AudioService.instance.playChordWithContext(
+        event.chord!,
+        preset: event.preset,
+        playMode: event.playMode,
+      );
     } else if (event.type == LoopEventType.stop) {
       AudioService.instance.fadeAndStopAll();
     }
   }
 
-  void recordPlayEvent(Chord chord) {
+  void recordPlayEvent(Chord chord, {SynthPreset? preset, PlayMode? playMode}) {
     if (!_isRecording) return;
-    // Prevent recording past master loop duration if overdubbing
     if (_activeTrack > 0 && _stopwatch.elapsed > _loopDuration) return;
     
     _tracks[_activeTrack].add(LoopEvent(
       timestamp: _stopwatch.elapsed,
       type: LoopEventType.play,
       chord: chord,
+      preset: preset,
+      playMode: playMode,
     ));
   }
 

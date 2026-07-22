@@ -15,9 +15,12 @@ class AudioService {
   SoLoud? _soloud;
   bool _isInitialized = false;
   
-  // Synth notes
+  // Active synth handles & sources
   final List<AudioSource> _activeSources = [];
   final List<SoundHandle> _activeHandles = [];
+
+  // Waveform AudioSource Voice Pool / Cache
+  final Map<String, AudioSource> _sourcePool = {};
 
   // Drum loops
   final Map<DrumKit, AudioSource> _drumSources = {};
@@ -27,15 +30,16 @@ class AudioService {
 
   // Effects
   bool _reverbEnabled = false;
-  double _filterFreq = 20000.0; // Max frequency (open filter)
+  double _filterFreq = 20000.0;
 
   // Current State
   SynthPreset _currentPreset = PresetLibrary.presets[0];
   PlayMode _currentPlayMode = PlayMode.chord;
   double _volume = 0.7;
 
-  // Arpeggiator / Strum Timers
+  // Timers
   Timer? _arpTimer;
+  final List<Timer> _strumTimers = [];
 
   bool get isInitialized => _isInitialized;
   double get volume => _volume;
@@ -112,7 +116,7 @@ class AudioService {
     if (_currentPreset.enableLowPass) {
       _soloud!.filters.biquadResonantFilter.frequency.value = _filterFreq;
     } else {
-      _soloud!.filters.biquadResonantFilter.frequency.value = 20000.0; // bypass effectively
+      _soloud!.filters.biquadResonantFilter.frequency.value = 20000.0;
     }
   }
 
@@ -128,7 +132,6 @@ class AudioService {
   void setDrumKit(DrumKit kit) {
     _currentKit = kit;
     if (_isBeatPlaying) {
-      // restart with new kit
       toggleBeat();
       toggleBeat();
     }
@@ -163,70 +166,114 @@ class AudioService {
   }
 
   Future<void> playChord(Chord chord) async {
+    await playChordWithContext(chord);
+  }
+
+  Future<void> playChordWithContext(
+    Chord chord, {
+    SynthPreset? preset,
+    PlayMode? playMode,
+  }) async {
     fadeAndStopAll();
 
     if (!_isInitialized || _soloud == null) return;
 
+    final effectivePreset = preset ?? _currentPreset;
+    final effectivePlayMode = playMode ?? _currentPlayMode;
     final frequencies = chord.frequencies;
 
-    if (_currentPlayMode == PlayMode.chord) {
-      _playFrequencies(frequencies);
-    } else if (_currentPlayMode == PlayMode.strum) {
-      _playStrum(frequencies);
-    } else if (_currentPlayMode == PlayMode.arpeggiator) {
-      _playArp(frequencies);
+    if (effectivePlayMode == PlayMode.chord) {
+      _playFrequencies(frequencies, effectivePreset, effectivePlayMode);
+    } else if (effectivePlayMode == PlayMode.strum) {
+      _playStrum(frequencies, effectivePreset, effectivePlayMode);
+    } else if (effectivePlayMode == PlayMode.arpeggiator) {
+      _playArp(frequencies, effectivePreset, effectivePlayMode);
     }
   }
 
-  Future<void> _playFrequencies(List<double> freqs) async {
+  Future<void> _playFrequencies(
+    List<double> freqs,
+    SynthPreset preset,
+    PlayMode playMode,
+  ) async {
     for (final freq in freqs) {
-      await _playSingleNote(freq);
+      await _playSingleNote(freq, preset, playMode);
     }
   }
 
-  Future<void> _playStrum(List<double> freqs) async {
+  Future<void> _playStrum(
+    List<double> freqs,
+    SynthPreset preset,
+    PlayMode playMode,
+  ) async {
     for (int i = 0; i < freqs.length; i++) {
-      Timer(Duration(milliseconds: i * 50), () {
-        _playSingleNote(freqs[i]);
+      final timer = Timer(Duration(milliseconds: i * 50), () {
+        _playSingleNote(freqs[i], preset, playMode);
       });
+      _strumTimers.add(timer);
     }
   }
 
-  void _playArp(List<double> freqs) {
+  void _playArp(
+    List<double> freqs,
+    SynthPreset preset,
+    PlayMode playMode,
+  ) {
     int index = 0;
     
-    // Play first note immediately
-    _playSingleNote(freqs[index]);
+    _playSingleNote(freqs[index], preset, playMode);
     index++;
     
     _arpTimer?.cancel();
     _arpTimer = Timer.periodic(const Duration(milliseconds: 150), (timer) {
-      // Fade out previous note slightly to make it staccato
       if (_activeHandles.isNotEmpty) {
          final lastHandle = _activeHandles.last;
          _soloud?.fadeVolume(lastHandle, 0.0, const Duration(milliseconds: 100));
          _soloud?.scheduleStop(lastHandle, const Duration(milliseconds: 100));
       }
       
-      _playSingleNote(freqs[index % freqs.length]);
+      _playSingleNote(freqs[index % freqs.length], preset, playMode);
       index++;
     });
   }
 
-  Future<void> _playSingleNote(double freq) async {
-    if (_soloud == null) return;
+  /// Get or create cached AudioSource from Voice Pool
+  Future<AudioSource?> _getOrCreateWaveformSource(SynthPreset preset) async {
+    if (_soloud == null) return null;
+    final poolKey = '${preset.waveform}_${preset.superWave}_${preset.superWaveScale}_${preset.superWaveDetune}';
+    
+    if (_sourcePool.containsKey(poolKey)) {
+      return _sourcePool[poolKey];
+    }
+    
     try {
       final source = await _soloud!.loadWaveform(
-        _currentPreset.waveform,
-        _currentPreset.superWave,
-        _currentPreset.superWaveScale,
-        _currentPreset.superWaveDetune,
+        preset.waveform,
+        preset.superWave,
+        preset.superWaveScale,
+        preset.superWaveDetune,
       );
+      _sourcePool[poolKey] = source;
+      return source;
+    } catch (e) {
+      debugPrint('AudioService: Error creating pooled waveform source: $e');
+      return null;
+    }
+  }
+
+  Future<void> _playSingleNote(
+    double freq,
+    SynthPreset preset,
+    PlayMode playMode,
+  ) async {
+    if (_soloud == null) return;
+    try {
+      final source = await _getOrCreateWaveformSource(preset);
+      if (source == null) return;
 
       _soloud!.setWaveformFreq(source, freq);
 
-      // Avoid clipping
-      final noteVolume = _currentPlayMode == PlayMode.chord ? (_volume / 4.0) : _volume;
+      final noteVolume = playMode == PlayMode.chord ? (_volume / 4.0) : _volume;
       
       final handle = await _soloud!.play(
         source,
@@ -234,7 +281,6 @@ class AudioService {
         pan: 0, 
       );
 
-      _activeSources.add(source);
       _activeHandles.add(handle);
     } catch (e) {
       debugPrint('AudioService: Error playing frequency $freq: $e');
@@ -243,45 +289,44 @@ class AudioService {
 
   void fadeAndStopAll() {
     _arpTimer?.cancel();
+    _arpTimer = null;
+
+    for (var timer in _strumTimers) {
+      timer.cancel();
+    }
+    _strumTimers.clear();
+
     if (!_isInitialized || _soloud == null) return;
 
     final fadeDuration = const Duration(milliseconds: 300);
-
     final handlesToFade = List<SoundHandle>.from(_activeHandles);
-    final sourcesToDispose = List<AudioSource>.from(_activeSources);
-
     _activeHandles.clear();
-    _activeSources.clear();
 
     for (final handle in handlesToFade) {
       try {
         _soloud!.fadeVolume(handle, 0.0, fadeDuration);
         _soloud!.scheduleStop(handle, fadeDuration);
-      } catch (e) {}
-    }
-
-    Future.delayed(fadeDuration + const Duration(milliseconds: 50), () {
-      for (final source in sourcesToDispose) {
-        try {
-          _soloud?.disposeSource(source);
-        } catch (e) {}
+      } catch (e) {
+        // Handle might already be stopped
       }
-    });
+    }
   }
 
   void stopAllInstantly() {
     _arpTimer?.cancel();
+    _arpTimer = null;
+
+    for (var timer in _strumTimers) {
+      timer.cancel();
+    }
+    _strumTimers.clear();
+
     if (!_isInitialized || _soloud == null) return;
     
     for (final handle in _activeHandles) {
       _soloud!.stop(handle);
     }
-    for (final source in _activeSources) {
-      _soloud!.disposeSource(source);
-    }
-    
     _activeHandles.clear();
-    _activeSources.clear();
     
     if (_beatHandle != null) {
       _soloud!.stop(_beatHandle!);
@@ -292,9 +337,17 @@ class AudioService {
 
   void dispose() {
     stopAllInstantly();
+    
+    for (final source in _sourcePool.values) {
+      _soloud?.disposeSource(source);
+    }
+    _sourcePool.clear();
+
     for (final source in _drumSources.values) {
       _soloud?.disposeSource(source);
     }
+    _drumSources.clear();
+
     _soloud?.deinit();
   }
 }
