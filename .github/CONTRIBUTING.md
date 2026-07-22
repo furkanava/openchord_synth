@@ -1,45 +1,47 @@
-# HiChord Mobile - Katkıda Bulunma Rehberi (Contributing Guide)
+# HiChord Mobile - Contributing Guide
 
-HiChord Mobile projesine katkıda bulunmak istediğiniz için teşekkür ederiz! 🎉
-Bu proje açık kaynaklıdır ve topluluğun katkılarıyla büyümeyi hedefler.
+Thank you for your interest in contributing to HiChord Mobile! 🎉
+This project is open-source, and we welcome contributions from developers, musicians, and designers around the world.
 
-## 🚀 Katkıda Bulunma Adımları
+---
 
-1. **Repoyu Fork'layın**
-   Sağ üstteki `Fork` butonuna basarak projeyi kendi GitHub hesabınıza kopyalayın.
+## 🚀 How to Contribute
 
-2. **Branch Oluşturun**
-   Anlamlı bir branch ismi ile yeni bir dal oluşturun:
+1. **Fork the Repository**
+   Click the `Fork` button at the top right of this repository to create your own copy.
+
+2. **Create a Feature Branch**
+   Create a descriptive branch for your work:
    ```bash
-   git checkout -b feature/harika-yeni-ozellik
-   # veya
-   git checkout -b fix/ses-cizirtisi-hatasi
+   git checkout -b feature/awesome-new-synth-preset
+   # or
+   git checkout -b fix/looper-timing-sync
    ```
 
-3. **Geliştirmenizi Yapın**
-   - Kod standartlarına özen gösterin.
-   - Değişikliklerinizi yapmadan önce `flutter analyze` komutunu çalıştırarak hata olmadığından emin olun:
+3. **Make Your Changes**
+   - Follow Flutter & Dart clean code practices.
+   - Run `flutter analyze` before committing to ensure there are no static errors or warnings:
      ```bash
      flutter analyze
      ```
 
-4. **Commit ve Push Yapın**
-   Commit mesajlarınızı anlaşılır yazın (Örn: `feat: Arpeggiator hiz kontrolu eklendi` veya `fix: Looper zamanlama hatasi duzeltildi`).
+4. **Commit & Push**
+   Write clear and descriptive commit messages:
    ```bash
    git add .
-   git commit -m "feat: Yeni synthesizer ses preseti eklendi"
-   git push origin feature/harika-yeni-ozellik
+   git commit -m "feat: Add new lo-fi synth preset and reverb parameter"
+   git push origin feature/awesome-new-synth-preset
    ```
 
-5. **Pull Request (PR) Açın**
-   Kendi reponuzdan ana depoya bir Pull Request gönderin. PR şablonundaki soruları yanıtlayın.
+5. **Open a Pull Request (PR)**
+   Submit a Pull Request from your fork to our `main` branch. Complete the PR template checklist.
 
 ---
 
-## 🛠️ Gelecek Yol Haritası & Katkı Beklenen Alanlar (Roadmap)
-- [ ] **MIDI Export (.mid):** Çalınan akor döngülerini MIDI dosyası olarak dışa aktarma.
-- [ ] **SoundFont / SF2 Desteği:** Gerçek akustik piyano/gitar sesleri yükleyebilme.
-- [ ] **Ekstrem Efektler:** Delay, Chorus, Tremolo, Flanger arayüz kontrolleri.
-- [ ] **Metronom & Tempo Ayarı:** Ritimler için özelleştirilebilir BPM slider'ı.
+## 🛠️ Roadmap & Contribution Wishlist
+- [ ] **MIDI File Export (.mid):** Export recorded looper tracks to standard MIDI files.
+- [ ] **SoundFont / SF2 Support:** Load acoustic sampled instrument soundbanks.
+- [ ] **Expanded FX Controls:** Interactive UI sliders for Delay, Chorus, Tremolo, and Flanger.
+- [ ] **BPM / Metronome Slider:** Adjustable tempo control for drum machine beats.
 
-Sorularınız için [Issues](../../issues) bölümünden başlık açabilirsiniz!
+If you have questions, feel free to open a thread under [Issues](../../issues)!

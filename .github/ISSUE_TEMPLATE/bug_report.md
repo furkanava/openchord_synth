@@ -1,28 +1,28 @@
 ---
-name: Bug Report / Hata Bildirimi
-about: Karşılaştığınız bir hatayı bildirin / Report a bug you encountered
+name: Bug Report
+about: Create a report to help us improve HiChord Mobile
 title: '[BUG] '
 labels: bug
 assignees: ''
 
 ---
 
-**Hatanın Tanımı / Description of the Bug**
-Hatanın ne olduğu hakkında açık ve net bir açıklama yazın.
+**Description of the Bug**
+A clear and concise description of what the bug is.
 
-**Adım Adım Nasıl Tekrarlanır? / Steps to Reproduce**
-Hatanın ortaya çıkması için izlenen adımlar:
-1. '...' butonuna tıkla
-2. '...' modunu aç
-3. Hata meydana gelir
+**Steps to Reproduce**
+Steps to reproduce the behavior:
+1. Tap on '...'
+2. Switch to '...' mode
+3. See error
 
-**Beklenen Davranış / Expected Behavior**
-Normalde ne olması gerekiyordu?
+**Expected Behavior**
+A clear and concise description of what you expected to happen.
 
-**Ekran Görüntüleri / Screenshots**
-Varsa hataya ait ekran görüntüleri ekleyin.
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
 
-**Cihaz / Ortam Bilgisi (Environment Information):**
- - OS: [ör. Android 13, iOS 17, macOS]
- - Cihaz / Emulator: [ör. Pixel 6, Samsung S22]
- - Flutter Sürümü: [ör. 3.22.0]
+**Environment Information:**
+ - OS: [e.g. Android 13, iOS 17, macOS]
+ - Device / Emulator: [e.g. Pixel 6, Samsung S22]
+ - Flutter Version: [e.g. 3.22.0]

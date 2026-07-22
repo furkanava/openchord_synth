@@ -6,26 +6,26 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge)](.github/CONTRIBUTING.md)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20macOS-blue?style=for-the-badge)](https://flutter.dev)
 
-> **"Herhangi bir akoru anında çalın. Hiçbir müzik teorisi bilmeden."**  
-> HiChord Mobile, popüler fiziksel donanım synth cihazı **HiChord**'un Flutter ile geliştirilmiş, açık kaynaklı ve tam teşekküllü mobil dijital uyarlamasıdır.
+> **"Play any chord. Instantly. Sound incredible with zero music theory."**  
+> HiChord Mobile is a full-featured, open-source mobile adaptation of the popular **HiChord** hardware synthesizer, built with Flutter and powered by C++ audio synthesis.
 
 ---
 
-## 📸 Arayüz & Görsel Tasarım (UI Overview)
+## 📸 Interface & Layout (Skeuomorphic Hardware UI)
 
-Uygulama, gerçek donanım cihazının estetiğine ve ergonomisine sadık kalınarak skeuomorphic (fiziksel nesne simülasyonu) yaklaşımla tasarlanmıştır:
+Designed with skeuomorphic principles to recreate the look, feel, and tactile feedback of an anodized aluminum hardware instrument:
 
 ```
 +-----------------------------------------------------------------------------------------+
 |                                    HICHORD MOBILE                                       |
 | +-------------------------------------------------------------------------------------+ |
-| | [ ::: Hoparlör ::: ]   | OLED EKRAN: READY / Key: C | Oct: 4   | [REC] [LAYERS] [CLEAR]| |
+| | [ ::: Speaker ::: ]    | OLED DISPLAY: READY / Key: C | Oct: 4   | [REC] [LAYERS] [CLEAR]| |
 | |                        | Wav: SIN | Inv: Root | Trk: 1         | [BEAT] [KIT] [REVERB] | |
 | | [Vol]  [===========]   |                                       -----------------------| |
 | | [Filt] [===========]   |                                       [KEY] [OCT] [PRESET][MODE]| |
 | |                        |                                                              | |
 | |    ( 🕹️ Joystick )     |   [  I  ]     [  II  ]    [  III ]    [  IV ]               | |
-| |    8-Yönlü Modifikatör |   CMaj        DMin        EMin        FMaj                  | |
+| |    8-Way Modifier      |   CMaj        DMin        EMin        FMaj                  | |
 | |                        |                                                              | |
 | |                        |               [  V  ]     [  VI  ]    [ VII  ]               | |
 | |                        |               GMaj        AMin        BDim                   | |
@@ -33,135 +33,135 @@ Uygulama, gerçek donanım cihazının estetiğine ve ergonomisine sadık kalın
 +-----------------------------------------------------------------------------------------+
 ```
 
-* **Yatay (Landscape) Ergonomi:** Fiziksel donanımı iki elle tutarak çalma hissi.
-* **Alüminyum Gövde & OLED Ekran:** Stüdyo tipi dijital bilgi ekranı ve dokunsal 3D pad'ler.
+* **Landscape Ergonomics:** Optimized for two-thumb handheld play.
+* **Aluminum Finish & OLED Display:** Crisp studio OLED status display and 3D tactile chord pads.
 
 ---
 
-## 🔥 Temel Özellikler (Key Features)
+## 🔥 Key Features
 
-### 🎼 1. Nashville Number System & 84,000+ Akor Kombinasyonu
-* **7 Derece Pad'i (I - VII):** Seçilen ana tona (Key) göre uyumlu akorlar otomatik hesaplanır. Detone olma riski yoktur.
-* **Tüm Tonlar ve Oktavlar:** 12 Müzik Tonu (C, C#, D, D#...) ve 5 Oktav aralığı.
-* **Çevrimler (Inversions):** Root, 1st Inversion, 2nd Inversion seçenekleri.
+### 🎼 1. Nashville Number System & 84,000+ Voicings
+* **7 Degree Chord Pads (I - VII):** Diatonic chords automatically calculated based on the selected musical key. Zero wrong notes guaranteed.
+* **12 Keys & 5 Octaves:** Full chromatic key switching (C, C#, D, D#...) and octave range adjustments.
+* **Inversions:** Instant switching between Root, 1st Inversion, and 2nd Inversion.
 
-### 🕹️ 2. 8-Yönlü Dinamik Joystick Modifikatörü
-Akor pedine basarken sol elle joystick hareket ettirilerek akor karakteri real-time değiştirilir:
-* ⬆️ **Yukarı:** Major 7th (Maj7) / Parıldayan sesler
-* ⬇️ **Aşağı:** Suspended (Sus4) / Askıda kalan sinematik sesler
-* ⬅️ **Sola:** Dominant 7th (7) / Blues & Funk
-* ➡️ **Sağa:** Minor (Min) / Hüzünlü tınlayan akorlar
-* ↖️ ↗️ ↙️ ↘️ **Çaprazlar:** Diminished, Augmented, Sus2 vb.
+### 🕹️ 2. 8-Way Dynamic Joystick Modifier
+Manipulate chord voicings in real-time by moving the joystick while holding any chord pad:
+* ⬆️ **Up:** Major 7th (Maj7) / Bright & shimmering
+* ⬇️ **Down:** Suspended (Sus4) / Cinematic floating tension
+* ⬅️ **Left:** Dominant 7th (7) / Blues & Funk vibes
+* ➡️ **Right:** Minor (Min) / Dark & emotional tone
+* ↖️ ↗️ ↙️ ↘️ **Diagonals:** Diminished, Augmented, Sus2, and minor 7th variations.
 
-### 🎹 3. 10 Profesyonel Synthesizer Preseti
-C++ tabanlı **SoLoud** ses motoru üzerinde sentezlenen özel presetler:
-1. **Pure Sine:** Yumuşak ve saf synth.
-2. **Retro 8-Bit:** Chiptune oyun tonları.
-3. **SuperSaw Lead:** Zengin ve geniş lead tonu.
-4. **Dreamy Pad:** Sinematik ortam sesi.
-5. **Harsh Bass:** Derin ve sert baslar.
-6. **Fat Square:** Dolgun vintage square wave.
-7. **Glassy Bell:** Kristal berraklığında kristal tonlar.
-8. **Chiptune Pluck:** Hızlı ve dinamik plucklar.
-9. **Cinematic Brass:** Görkemli pirinç enstrüman hissi.
-10. **Lofi Keys:** Sıcak ve retro anahtarlar.
+### 🎹 3. 10 Professional Synthesizer Presets
+C++ powered real-time synthesis patches using [SoLoud](https://solhsa.com/soloud/):
+1. **Pure Sine:** Clean, smooth sine synthesizer.
+2. **Retro 8-Bit:** Chiptune retro gaming sounds.
+3. **SuperSaw Lead:** Thick, rich detuned saw lead.
+4. **Dreamy Pad:** Atmospheric ambient pad texture.
+5. **Harsh Bass:** Deep, aggressive bass synth.
+6. **Fat Square:** Warm, vintage square wave oscillator.
+7. **Glassy Bell:** Shimmering crystal bell tones.
+8. **Chiptune Pluck:** Fast, punchy 8-bit pluck.
+9. **Cinematic Brass:** Majestic synth brass ensemble.
+10. **Lofi Keys:** Warm, nostalgic keys with subtle detune.
 
-### 🎛️ 4. 13 Çalma Modu (Arpeggiator & Strum)
-* **CHORD Modu:** Klasik blok akor çalımı.
-* **ARPEGGIATOR Modu:** Akor notalarını sırayla ritmik olarak çalar (*Stranger Things* synthwave tarzı).
-* **STRUM Modu:** Gitar teline vurur gibi notaları 50ms gecikmeyle arka arkaya çalar.
+### 🎛️ 4. 13 Play Modes (Arpeggiator & Strum)
+* **CHORD Mode:** Simultaneous block chord playback.
+* **ARPEGGIATOR Mode:** Sequential rhythmic note cascading (*Stranger Things* synthwave style).
+* **STRUM Mode:** 50ms staggered note triggers imitating guitar strumming.
 
-### 🥁 5. 4 Ritim Kiti (Drum Machine)
-Dahili sentezlenmiş gapless (kesintisiz) davul loop'ları:
-* 🎵 **POP (120 BPM):** Klasik 4/4 pop ritmi.
-* ☕ **LO-FI (85 BPM):** Sakin, vinil efektli arka plan ritmi.
-* 🎧 **HIPHOP (95 BPM):** Boom-bap tarzı ritim altyapısı.
-* ⚡ **SYNTHWAVE (110 BPM):** Enerjik 80'ler kulüp ritmi.
+### 🥁 5. 4 Built-In Drum Machines / Beat Loops
+Seamless, gapless synthesized drum backing tracks:
+* 🎵 **POP (120 BPM):** Driving 4/4 pop beat.
+* ☕ **LO-FI (85 BPM):** Relaxed, vinyl-crackle lo-fi hip-hop loop.
+* 🎧 **HIPHOP (95 BPM):** Classic boom-bap rhythm.
+* ⚡ **SYNTHWAVE (110 BPM):** Energetic 80s four-on-the-floor dance beat.
 
-### 🎚️ 6. 4-Kanallı Multi-Track Looper
-* **Katman Katman Kayıt:** Akor dizilimlerini (Track 1), üzerine arpej melodilerini (Track 2, 3, 4) kaydetme ve oynatma.
-* **Bağımsız Kanal Temizleme:** İstediğin katmanı tek tuşla silip yeniden kaydetme.
+### 🎚️ 6. 4-Track Multi-Track Looper
+* **Layered Overdubbing:** Record chord progressions (Track 1), then layer lead arpeggios or solos on top (Tracks 2, 3, and 4).
+* **Track Management:** Select and clear individual tracks on the fly.
 
-### 🌊 7. Stüdyo Efektleri & DSP Filtreler
-* **Freeverb Reverb:** Devasa salon yankısı stüdyo efekti.
-* **Low-Pass Filter Slider:** Sesin parlaklığını veya boğukluğunu real-time ayarlama (Biquad Resonant Filter).
-* **ADSR Release Envelope:** Tuş bırakıldığında sesin yumuşakça sönümlenmesi (400ms fade-out).
+### 🌊 7. DSP Effects & Filters
+* **Freeverb Reverb:** Studio-grade ambient hall reverb.
+* **Low-Pass Filter Slider:** Real-time Biquad Resonant Low-Pass Filter frequency manipulation.
+* **ADSR Release Envelope:** Smooth 400ms volume fade-out upon releasing chord pads.
 
 ---
 
-## 📖 Hızlı Başlangıç & Şarkı Formülleri (How to Play)
+## 📖 Quick Start & Progression Formulas
 
-HiChord Mobile ile dünyadaki popüler şarkıların %80'ini 2 dakikada çalabilirsiniz!
+Play 80% of popular songs with no prior music theory:
 
-### 🎸 Pop Şarkı Formülü (Efsanevi 4 Akor)
+### 🎸 Pop Progression (The Iconic 4 Chords)
 > **I ➔ V ➔ VI ➔ IV**  
-> *(Let It Be, Someone Like You, Despacito vb.)*
+> *(Let It Be, Someone Like You, Despacito, etc.)*
 
-### 🌌 Hüzünlü / Sinematik Formül
+### 🌌 Emotional / Cinematic Progression
 > **VI ➔ IV ➔ I ➔ V**  
-> *(Duygusal pop ve rock ballad'ları)*
+> *(Deep pop & rock ballads)*
 
-### 🎷 Jazz / R&B Havası
+### 🎷 Jazz / R&B Progression
 > **II ➔ V ➔ I**  
-> *(Havalı ve şık caz geçişleri)*
+> *(Sleek, sophisticated jazz turnaround)*
 
 ---
 
-## 🛠️ Teknolojik Mimari (Tech Stack)
+## 🛠️ Tech Stack
 
 * **Framework:** [Flutter](https://flutter.dev) (Dart 3.x)
-* **Audio Engine:** [flutter_soloud](https://pub.dev/packages/flutter_soloud) (C++ SoLoud Audio Engine Bindings)
+* **Audio Engine:** [flutter_soloud](https://pub.dev/packages/flutter_soloud) (C++ SoLoud Engine Bindings)
 * **Typography:** [Google Fonts](https://pub.dev/packages/google_fonts) (Share Tech Mono)
-* **State & Logic:** Pure Reactive State Management & Custom Math Engine for Nashville Notation.
+* **Architecture:** Pure Reactive State & Custom Nashville Music Theory Math Engine.
 
 ---
 
-## 💻 Kurulum & Çalıştırma (Getting Started)
+## 💻 Getting Started & Installation
 
-Projeyi kendi bilgisayarınızda çalıştırmak için:
+To run the project locally on your machine:
 
-### Gereksinimler
-* Flutter SDK (3.19.0 veya üzeri)
-* Android Studio / Xcode (Emulator veya Fiziksel Cihaz)
+### Prerequisites
+* Flutter SDK (3.19.0 or higher)
+* Android Studio / Xcode (Emulator or Physical Device)
 
-### Adımlar
+### Steps
 ```bash
-# Repoyu klonlayın
-git clone https://github.com/KULLANICI_ADI/hichord_app.git
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/hichord_app.git
 
-# Proje dizinine girin
+# Navigate to the project folder
 cd hichord_app
 
-# Bağımlılıkları yükleyin
+# Install dependencies
 flutter pub get
 
-# Analyzer kontrolü yapın
+# Run static code analysis
 flutter analyze
 
-# Uygulamayı çalıştırın
+# Run the app
 flutter run
 ```
 
 ---
 
-## 🤝 Katkıda Bulunma (Contributing)
+## 🤝 Contributing
 
-Topluluk katkılarına tamamen açığız! Katkıda bulunmak için lütfen [Katkıda Bulunma Rehberi](.github/CONTRIBUTING.md)'ni okuyun.
+We welcome community contributions! Please read our [Contributing Guide](.github/CONTRIBUTING.md) to get started.
 
-### Yol Haritası (Roadmap / Gelecek Özellikler)
-- [ ] **MIDI Export (.mid):** Kaydedilen döngüleri MIDI olarak dışa aktarma.
-- [ ] **Custom SoundFont (SF2):** Harici enstrüman dosyası yükleme.
-- [ ] **Tempo (BPM) Kontrolü:** Davul ritimlerinin hızını ayarlama.
-- [ ] **Web Desteği:** WebAssembly tabanlı ses deneyimi.
+### 🗺️ Roadmap
+- [ ] **MIDI Export (.mid):** Export looper recordings to standard MIDI files.
+- [ ] **Custom SoundFont (SF2):** Load acoustic sampled soundbanks.
+- [ ] **Tempo (BPM) Control:** Variable speed slider for drum loops.
+- [ ] **WebAssembly Support:** Browser playback experience.
 
 ---
 
-## 📜 Lisans (License)
+## 📜 License
 
-Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır. Dilediğiniz gibi kullanabilir, özelleştirebilir ve dağıtabilirsiniz.
+This project is licensed under the [MIT License](LICENSE). Feel free to use, modify, and distribute as you wish.
 
 ---
 
 <p align="center">
-  Crafted with ❤️ for music lovers and open-source enthusiasts.
+  Crafted with ❤️ for music lovers and open-source synth enthusiasts.
 </p>

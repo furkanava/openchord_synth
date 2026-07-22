@@ -1,20 +1,20 @@
 ---
-name: Feature Request / Özellik İsteği
-about: Projeye eklenmesini istediğiniz yeni bir özellik önerin / Suggest a new feature for the project
+name: Feature Request
+about: Suggest an idea for this project
 title: '[FEAT] '
 labels: enhancement
 assignees: ''
 
 ---
 
-**İstenen Özellik Nedir? / What is the Suggested Feature?**
-Eklenmesini istediğiniz özelliğin detaylı açıklaması.
+**Is your feature request related to a problem? Please describe.**
+A clear and concise description of what the problem is. E.g. I'm always frustrated when [...]
 
-**Hangi Problemi Çözüyor? / What Problem Does It Solve?**
-Bu özellik neden gerekli ve kullanıcılara nasıl bir fayda sağlayacak?
+**Describe the Solution You'd Like**
+A clear and concise description of what you want to happen.
 
-**Önerilen Çözüm / Proposed Solution**
-Özelliğin nasıl çalışması ve arayüzde nerede durması gerektiğine dair öneriniz.
+**Describe Alternatives You've Considered**
+A clear and concise description of any alternative solutions or features you've considered.
 
-**Alternatifler / Alternatives**
-Düşündüğünüz başka alternatif çözümler var mı?
+**Additional Context**
+Add any other context or screenshots about the feature request here.
