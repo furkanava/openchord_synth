@@ -23,24 +23,20 @@ No coding or Flutter setup required! You can install the pre-compiled APK direct
 
 ---
 
-## 🔎 Why OpenChord? (SEO Keywords & Features)
+## 🎨 UI Aesthetic & Custom Theme
 
-Searching for an **open-source chord synth**, **pocket workstation**, or **mobile music sketchpad**? OpenChord provides hardware-level tactile synth features directly inside a Flutter application:
+OpenChord features a unique, original **Studio Obsidian & Cyberpunk Dark** aesthetic designed specifically to deliver a modern, high-tech instrument feel:
 
-* 84,000+ Nashville Diatonic Chord Voicings (No Wrong Notes!)
-* 8-Way Dynamic 360° Joystick Modifier (Maj7, Min, Sus4, Dim, Aug, etc.)
-* 10 Synthesizer Patches (SuperSaw, Dreamy Pad, Retro 8-Bit, Harsh Bass, Lofi Keys, etc.)
-* 4-Track Layered Multi-Track Looper with Instant Clear
-* 4 Synthesized Drum Beats (Pop 120BPM, Lo-Fi 85BPM, HipHop 95BPM, Synthwave 110BPM)
-* 13 Performance Modes (Arpeggiator, Strum, Block Chords)
-* Low-Pass Resonant Biquad Filter & Ambient Freeverb Reverb
-* Anodized Aluminum Hardware UI Simulation in Landscape Mode
+* **Chassis:** Matte Dark Obsidian Slate (`#1F2230` to `#090A10`) with a glowing Cyber Teal accent border (`#00F5D4`).
+* **Pads:** Dark Titanium Launchpads (`#262938`) with neon Cyber Teal text labels.
+* **Press Glow Effect:** Active pads emit a vibrant Cyber Cyan neon glow (`#00E5FF`) on touch.
+* **OLED Screen:** Matrix VFD Cyber Cyan display with glowing text and bezel shadows.
 
 ---
 
 ## 📸 Interface Architecture & Layout
 
-Designed with a skeuomorphic tactile interface that mirrors physical hardware synthesizers:
+Designed with a skeuomorphic tactile interface optimized for handheld performance:
 
 ```
 +-----------------------------------------------------------------------------------------+
@@ -59,6 +55,18 @@ Designed with a skeuomorphic tactile interface that mirrors physical hardware sy
 | +-------------------------------------------------------------------------------------+ |
 +-----------------------------------------------------------------------------------------+
 ```
+
+---
+
+## 🔎 Key Features
+
+* **84,000+ Nashville Diatonic Chord Voicings:** Diatonic chord formulas with 12 chromatic keys, 5 octaves, and inversions.
+* **8-Way Dynamic 360° Joystick Modifier:** Shift chord qualities in real-time (Maj7, Min, Sus4, Dim, Aug, Sus2, 7th).
+* **10 Synthesizer Patches:** SuperSaw Lead, Dreamy Pad, Retro 8-Bit, Harsh Bass, Lofi Keys, Glassy Bell, Chiptune Pluck, Cinematic Brass, Fat Square, Pure Sine.
+* **4-Track Multi-Track Overdub Looper:** Layer progressions, arpeggios, and solos across 4 independent tracks.
+* **4 Synthesized Drum Beats:** Pop (120 BPM), Lo-Fi (85 BPM), HipHop (95 BPM), Synthwave (110 BPM).
+* **13 Performance Modes:** Arpeggiator, Strum, and Block Chords.
+* **DSP FX & Filters:** Low-Pass Resonant Biquad Filter slider & Freeverb Ambient Reverb.
 
 ---
 
