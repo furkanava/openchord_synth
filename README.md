@@ -136,6 +136,16 @@ OpenChord is 100% open-source! We welcome PRs, bug reports, and feature ideas. P
 
 ---
 
+## ⚖️ Legal Disclaimer & Non-Affiliation
+
+**OpenChord** is an independent, community-driven open-source software project built from scratch using Flutter and Dart. 
+
+* **No Affiliation:** OpenChord is **NOT** affiliated, associated, authorized, endorsed by, or in any way officially connected with Pocket Audio Inc., HiChord, or any of their subsidiaries or affiliates.
+* **Trademarks & Brands:** All product names, logos, and brands mentioned are property of their respective owners. The use of any trade name or trademark is for identification and reference purposes only and does not imply any association with the trademark holder.
+* **Independent Codebase:** The entire software codebase, music theory algorithms, DSP synthesis logic, and visual UI themes are 100% original work and contain no proprietary code, firmware, or hardware assets from third parties.
+
+---
+
 ## 📜 License
 
 This project is open-source under the [MIT License](LICENSE). Free for personal and commercial use!
