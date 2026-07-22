@@ -161,26 +161,26 @@ class _HomeScreenState extends State<HomeScreen> {
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
-            AppTheme.deviceBlueLight,
-            AppTheme.deviceBlue,
-            AppTheme.deviceBlueDark,
+            AppTheme.deviceObsidianTop,
+            AppTheme.deviceObsidian,
+            AppTheme.deviceObsidianBottom,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppTheme.deviceFrame, width: 2),
+        border: Border.all(color: AppTheme.deviceGlowBorder.withValues(alpha: 0.3), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.6),
-            offset: const Offset(0, 12),
-            blurRadius: 24,
+            color: Colors.black.withValues(alpha: 0.8),
+            offset: const Offset(0, 14),
+            blurRadius: 28,
             spreadRadius: 4,
           ),
           BoxShadow(
-            color: Colors.white.withOpacity(0.1),
-            offset: const Offset(0, -2),
-            blurRadius: 4,
+            color: AppTheme.deviceGlowBorder.withValues(alpha: 0.08),
+            offset: const Offset(0, -1),
+            blurRadius: 6,
           ),
         ],
       ),
@@ -204,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Row(
                           children: [
-                            const Icon(Icons.volume_up, color: Colors.black45, size: 16),
+                            const Icon(Icons.volume_up, color: AppTheme.textSecondary, size: 16),
                             SizedBox(
                               width: 80,
                               child: _buildSlider(_audio.volume, (v) => setState(() => _audio.setVolume(v))),
@@ -213,7 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         Row(
                           children: [
-                            const Icon(Icons.filter_alt, color: Colors.black45, size: 16),
+                            const Icon(Icons.filter_alt, color: AppTheme.textSecondary, size: 16),
                             SizedBox(
                               width: 80,
                               child: _buildSlider(
@@ -286,9 +286,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildSlider(double value, ValueChanged<double> onChanged) {
     return SliderTheme(
       data: SliderThemeData(
-        activeTrackColor: Colors.black54,
-        inactiveTrackColor: Colors.black26,
-        thumbColor: Colors.black87,
+        activeTrackColor: AppTheme.controlActive,
+        inactiveTrackColor: AppTheme.controlBorder,
+        thumbColor: AppTheme.controlActive,
         trackHeight: 3,
         thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
         overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),

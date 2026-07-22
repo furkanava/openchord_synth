@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// Physical-looking chord pad button mimicking HiChord's white keys
+/// Studio Pad widget with glowing Cyber Teal accents for OpenChord Workstation
 class ChordPad extends StatefulWidget {
   final String label;
   final String? subLabel;
@@ -73,28 +73,36 @@ class _ChordPadState extends State<ChordPad>
             width: widget.width,
             height: widget.height,
             decoration: BoxDecoration(
-              color: Color.lerp(
-                AppTheme.padWhite,
-                AppTheme.padWhitePressed,
-                pressed,
+              gradient: LinearGradient(
+                colors: [
+                  Color.lerp(AppTheme.padDark, AppTheme.padDarkPressed, pressed)!,
+                  Color.lerp(const Color(0xFF1B1E2B), AppTheme.padDarkPressed, pressed)!,
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: const Color(0xFFCCC8C0),
-                width: 0.5,
+                color: Color.lerp(
+                  AppTheme.padBorder,
+                  AppTheme.padActiveBorder,
+                  pressed,
+                )!,
+                width: 1.2 + pressed * 0.8,
               ),
               boxShadow: [
-                // Bottom shadow (gives 3D raised effect)
+                // Outer glow on press
+                if (pressed > 0.1)
+                  BoxShadow(
+                    color: AppTheme.padActiveBorder.withValues(alpha: 0.4 * pressed),
+                    blurRadius: 10 * pressed,
+                    spreadRadius: 1 * pressed,
+                  ),
+                // Bottom 3D shadow
                 BoxShadow(
-                  color: AppTheme.padShadow.withOpacity(0.5 - pressed * 0.35),
-                  offset: Offset(0, 3 - pressed * 2),
-                  blurRadius: 4 - pressed * 3,
-                ),
-                // Subtle inner light on top edge
-                BoxShadow(
-                  color: Colors.white.withOpacity(0.6 - pressed * 0.3),
-                  offset: Offset(0, -1 + pressed),
-                  blurRadius: 1,
+                  color: AppTheme.padShadow.withValues(alpha: 0.8 - pressed * 0.4),
+                  offset: Offset(0, 4 - pressed * 3),
+                  blurRadius: 5 - pressed * 3,
                 ),
               ],
             ),
@@ -108,23 +116,29 @@ class _ChordPadState extends State<ChordPad>
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       color: Color.lerp(
-                        const Color(0xFF2A2A2A),
-                        const Color(0xFF555555),
+                        AppTheme.padText,
+                        AppTheme.padTextPressed,
                         pressed,
                       ),
                       letterSpacing: 0.5,
+                      shadows: [
+                        Shadow(
+                          color: AppTheme.padText.withValues(alpha: 0.5),
+                          blurRadius: 6,
+                        ),
+                      ],
                     ),
                   ),
                   if (widget.subLabel != null) ...[
-                    const SizedBox(height: 1),
+                    const SizedBox(height: 2),
                     Text(
                       widget.subLabel!,
                       style: TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.w600,
                         color: Color.lerp(
-                          const Color(0xFF666666),
-                          const Color(0xFF888888),
+                          AppTheme.textSecondary,
+                          AppTheme.padText,
                           pressed,
                         ),
                       ),
