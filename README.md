@@ -1,23 +1,50 @@
-# 🎹 HiChord Mobile - Pocket Synthesizer & Chord Workstation
+# 🎹 OpenChord Workstation - Open-Source Pocket Synthesizer
 
+[![Open Source Love](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-brightgreen?style=for-the-badge)](https://github.com/YOUR_USERNAME/openchord_synth)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge)](.github/CONTRIBUTING.md)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20macOS-blue?style=for-the-badge)](https://flutter.dev)
+[![Download APK](https://img.shields.io/badge/Download-Android%20APK-green?style=for-the-badge&logo=android)](releases/OpenChord-v1.0.0.apk)
 
-> **"Play any chord. Instantly. Sound incredible with zero music theory."**  
-> HiChord Mobile is a full-featured, open-source mobile adaptation of the popular **HiChord** hardware synthesizer, built with Flutter and powered by C++ audio synthesis.
+> **OpenChord** is an open-source, pocket-sized hardware synthesizer & workstation clone for mobile devices. Play 84,000+ chord voicings instantly, layer multi-track loops, tweak real-time DSP filters, and trigger drum beats — **with zero music theory required.**
 
 ---
 
-## 📸 Interface & Layout (Skeuomorphic Hardware UI)
+## 📥 Direct Download & Installation (Android APK)
 
-Designed with skeuomorphic principles to recreate the look, feel, and tactile feedback of an anodized aluminum hardware instrument:
+No coding or Flutter setup required! You can install the pre-compiled APK directly on your Android phone or tablet:
+
+### 📱 How to Install on Android
+1. **Download APK:** Get the latest build directly from the repository:  
+   👉 **[Download OpenChord-v1.0.0.apk](releases/OpenChord-v1.0.0.apk)**
+2. **Allow Installation:** Open the downloaded `.apk` file on your Android device. If prompted, enable **"Install from Unknown Sources"** or **"Allow from this source"** in your browser/file manager settings.
+3. **Launch & Play:** Open **OpenChord** from your home screen and turn your device into landscape mode. Connect headphones or speakers for the best experience!
+
+---
+
+## 🔎 Why OpenChord? (SEO Keywords & Features)
+
+Searching for an **open-source chord synth**, **pocket workstation**, or **mobile music sketchpad**? OpenChord provides hardware-level tactile synth features directly inside a Flutter application:
+
+* 84,000+ Nashville Diatonic Chord Voicings (No Wrong Notes!)
+* 8-Way Dynamic 360° Joystick Modifier (Maj7, Min, Sus4, Dim, Aug, etc.)
+* 10 Synthesizer Patches (SuperSaw, Dreamy Pad, Retro 8-Bit, Harsh Bass, Lofi Keys, etc.)
+* 4-Track Layered Multi-Track Looper with Instant Clear
+* 4 Synthesized Drum Beats (Pop 120BPM, Lo-Fi 85BPM, HipHop 95BPM, Synthwave 110BPM)
+* 13 Performance Modes (Arpeggiator, Strum, Block Chords)
+* Low-Pass Resonant Biquad Filter & Ambient Freeverb Reverb
+* Anodized Aluminum Hardware UI Simulation in Landscape Mode
+
+---
+
+## 📸 Interface Architecture & Layout
+
+Designed with a skeuomorphic tactile interface that mirrors physical hardware synthesizers:
 
 ```
 +-----------------------------------------------------------------------------------------+
-|                                    HICHORD MOBILE                                       |
+|                                  OPENCHORD WORKSTATION                                  |
 | +-------------------------------------------------------------------------------------+ |
 | | [ ::: Speaker ::: ]    | OLED DISPLAY: READY / Key: C | Oct: 4   | [REC] [LAYERS] [CLEAR]| |
 | |                        | Wav: SIN | Inv: Root | Trk: 1         | [BEAT] [KIT] [REVERB] | |
@@ -33,112 +60,57 @@ Designed with skeuomorphic principles to recreate the look, feel, and tactile fe
 +-----------------------------------------------------------------------------------------+
 ```
 
-* **Landscape Ergonomics:** Optimized for two-thumb handheld play.
-* **Aluminum Finish & OLED Display:** Crisp studio OLED status display and 3D tactile chord pads.
-
 ---
 
-## 🔥 Key Features
+## 📖 How to Play & Progression Guide
 
-### 🎼 1. Nashville Number System & 84,000+ Voicings
-* **7 Degree Chord Pads (I - VII):** Diatonic chords automatically calculated based on the selected musical key. Zero wrong notes guaranteed.
-* **12 Keys & 5 Octaves:** Full chromatic key switching (C, C#, D, D#...) and octave range adjustments.
-* **Inversions:** Instant switching between Root, 1st Inversion, and 2nd Inversion.
+Even if you have never played an instrument before, you can make music in seconds:
 
-### 🕹️ 2. 8-Way Dynamic Joystick Modifier
-Manipulate chord voicings in real-time by moving the joystick while holding any chord pad:
-* ⬆️ **Up:** Major 7th (Maj7) / Bright & shimmering
-* ⬇️ **Down:** Suspended (Sus4) / Cinematic floating tension
-* ⬅️ **Left:** Dominant 7th (7) / Blues & Funk vibes
-* ➡️ **Right:** Minor (Min) / Dark & emotional tone
-* ↖️ ↗️ ↙️ ↘️ **Diagonals:** Diminished, Augmented, Sus2, and minor 7th variations.
-
-### 🎹 3. 10 Professional Synthesizer Presets
-C++ powered real-time synthesis patches using [SoLoud](https://solhsa.com/soloud/):
-1. **Pure Sine:** Clean, smooth sine synthesizer.
-2. **Retro 8-Bit:** Chiptune retro gaming sounds.
-3. **SuperSaw Lead:** Thick, rich detuned saw lead.
-4. **Dreamy Pad:** Atmospheric ambient pad texture.
-5. **Harsh Bass:** Deep, aggressive bass synth.
-6. **Fat Square:** Warm, vintage square wave oscillator.
-7. **Glassy Bell:** Shimmering crystal bell tones.
-8. **Chiptune Pluck:** Fast, punchy 8-bit pluck.
-9. **Cinematic Brass:** Majestic synth brass ensemble.
-10. **Lofi Keys:** Warm, nostalgic keys with subtle detune.
-
-### 🎛️ 4. 13 Play Modes (Arpeggiator & Strum)
-* **CHORD Mode:** Simultaneous block chord playback.
-* **ARPEGGIATOR Mode:** Sequential rhythmic note cascading (*Stranger Things* synthwave style).
-* **STRUM Mode:** 50ms staggered note triggers imitating guitar strumming.
-
-### 🥁 5. 4 Built-In Drum Machines / Beat Loops
-Seamless, gapless synthesized drum backing tracks:
-* 🎵 **POP (120 BPM):** Driving 4/4 pop beat.
-* ☕ **LO-FI (85 BPM):** Relaxed, vinyl-crackle lo-fi hip-hop loop.
-* 🎧 **HIPHOP (95 BPM):** Classic boom-bap rhythm.
-* ⚡ **SYNTHWAVE (110 BPM):** Energetic 80s four-on-the-floor dance beat.
-
-### 🎚️ 6. 4-Track Multi-Track Looper
-* **Layered Overdubbing:** Record chord progressions (Track 1), then layer lead arpeggios or solos on top (Tracks 2, 3, and 4).
-* **Track Management:** Select and clear individual tracks on the fly.
-
-### 🌊 7. DSP Effects & Filters
-* **Freeverb Reverb:** Studio-grade ambient hall reverb.
-* **Low-Pass Filter Slider:** Real-time Biquad Resonant Low-Pass Filter frequency manipulation.
-* **ADSR Release Envelope:** Smooth 400ms volume fade-out upon releasing chord pads.
-
----
-
-## 📖 Quick Start & Progression Formulas
-
-Play 80% of popular songs with no prior music theory:
-
-### 🎸 Pop Progression (The Iconic 4 Chords)
+### 🎸 Iconic Pop Progression (The 4-Chord Magic)
 > **I ➔ V ➔ VI ➔ IV**  
-> *(Let It Be, Someone Like You, Despacito, etc.)*
+> *(Used in thousands of hit songs like Let It Be, Despacito, Someone Like You)*
 
-### 🌌 Emotional / Cinematic Progression
+### 🌌 Cinematic / Ambient Progression
 > **VI ➔ IV ➔ I ➔ V**  
-> *(Deep pop & rock ballads)*
+> *(Emotional synthwave and movie soundtrack vibes)*
 
-### 🎷 Jazz / R&B Progression
+### 🎷 Jazz / R&B Turnaround
 > **II ➔ V ➔ I**  
-> *(Sleek, sophisticated jazz turnaround)*
+> *(Smooth, sophisticated chords)*
+
+### 🕹️ Joystick Directions
+Hold a chord pad with your right thumb and slide the joystick with your left thumb:
+* **Up:** Major 7th (Maj7)
+* **Down:** Suspended 4th (Sus4)
+* **Left:** Dominant 7th (7)
+* **Right:** Minor (Min)
+* **Diagonals:** Diminished, Augmented, Sus2, etc.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Developer Setup & Build from Source
 
-* **Framework:** [Flutter](https://flutter.dev) (Dart 3.x)
-* **Audio Engine:** [flutter_soloud](https://pub.dev/packages/flutter_soloud) (C++ SoLoud Engine Bindings)
-* **Typography:** [Google Fonts](https://pub.dev/packages/google_fonts) (Share Tech Mono)
-* **Architecture:** Pure Reactive State & Custom Nashville Music Theory Math Engine.
-
----
-
-## 💻 Getting Started & Installation
-
-To run the project locally on your machine:
+If you want to modify the code or contribute:
 
 ### Prerequisites
 * Flutter SDK (3.19.0 or higher)
-* Android Studio / Xcode (Emulator or Physical Device)
+* Android Studio / Xcode
 
-### Steps
+### Commands
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/hichord_app.git
+git clone https://github.com/YOUR_USERNAME/openchord_synth.git
 
-# Navigate to the project folder
-cd hichord_app
+# Move into directory
+cd openchord_synth
 
-# Install dependencies
+# Get Flutter packages
 flutter pub get
 
-# Run static code analysis
+# Run static analysis
 flutter analyze
 
-# Run the app
+# Run on connected device or emulator
 flutter run
 ```
 
@@ -146,22 +118,16 @@ flutter run
 
 ## 🤝 Contributing
 
-We welcome community contributions! Please read our [Contributing Guide](.github/CONTRIBUTING.md) to get started.
+OpenChord is 100% open-source! We welcome PRs, bug reports, and feature ideas. Please see our **[Contributing Guide](.github/CONTRIBUTING.md)** for details.
 
-### 🗺️ Roadmap
-- [ ] **MIDI Export (.mid):** Export looper recordings to standard MIDI files.
-- [ ] **Custom SoundFont (SF2):** Load acoustic sampled soundbanks.
-- [ ] **Tempo (BPM) Control:** Variable speed slider for drum loops.
-- [ ] **WebAssembly Support:** Browser playback experience.
+### 🗺️ Open Issues & Roadmap
+- [ ] **MIDI File Export (.mid):** Export looper recordings to standard MIDI files.
+- [ ] **SoundFont / SF2 Support:** Load acoustic sampled instrument banks.
+- [ ] **BPM Slider:** Adjustable tempo control for drum machine beats.
+- [ ] **WebAssembly Support:** Run OpenChord directly in web browsers.
 
 ---
 
 ## 📜 License
 
-This project is licensed under the [MIT License](LICENSE). Feel free to use, modify, and distribute as you wish.
-
----
-
-<p align="center">
-  Crafted with ❤️ for music lovers and open-source synth enthusiasts.
-</p>
+This project is open-source under the [MIT License](LICENSE). Free for personal and commercial use!

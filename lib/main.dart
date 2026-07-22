@@ -27,17 +27,17 @@ void main() async {
   // Initialize audio engine
   await AudioService.instance.initialize();
 
-  runApp(const HiChordApp());
+  runApp(const OpenChordApp());
 }
 
-class HiChordApp extends StatefulWidget {
-  const HiChordApp({super.key});
+class OpenChordApp extends StatefulWidget {
+  const OpenChordApp({super.key});
 
   @override
-  State<HiChordApp> createState() => _HiChordAppState();
+  State<OpenChordApp> createState() => _OpenChordAppState();
 }
 
-class _HiChordAppState extends State<HiChordApp> {
+class _OpenChordAppState extends State<OpenChordApp> {
   @override
   void dispose() {
     AudioService.instance.dispose();
@@ -47,7 +47,7 @@ class _HiChordAppState extends State<HiChordApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'HiChord',
+      title: 'OpenChord Synthesizer',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       home: const HomeScreen(),
