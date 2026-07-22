@@ -36,6 +36,8 @@ OpenChord features a unique, original **Studio Obsidian & Cyberpunk Dark** aesth
 
 ## 📸 Interface Architecture & Layout
 
+![OpenChord Workstation Screenshot](ss.png)
+
 Designed with a skeuomorphic tactile interface optimized for handheld performance:
 
 ```
