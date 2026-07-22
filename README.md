@@ -1,6 +1,6 @@
 # 🎹 OpenChord Workstation - Open-Source Pocket Synthesizer
 
-[![Open Source Love](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-brightgreen?style=for-the-badge)](https://github.com/YOUR_USERNAME/openchord_synth)
+[![Open Source Love](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-brightgreen?style=for-the-badge)](https://github.com/furkanava/openchord_synth)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
@@ -109,7 +109,7 @@ If you want to modify the code or contribute:
 ### Commands
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/openchord_synth.git
+git clone https://github.com/furkanava/openchord_synth.git
 
 # Move into directory
 cd openchord_synth
